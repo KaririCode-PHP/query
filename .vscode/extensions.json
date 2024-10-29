@@ -1,0 +1,13 @@
+{
+  "recommendations": [
+    "bmewburn.vscode-intelephense-client", // PHP Intelephense para uma melhor experiência de codificação em PHP.
+    "felixfbecker.php-debug", // PHP Debug para integrar com XDebug e permitir depuração dentro do VS Code.
+    "junstyle.php-cs-fixer", // PHP CS Fixer para formatar seu código PHP automaticamente.
+    "mehedidracula.php-namespace-resolver", // PHP Namespace Resolver para facilitar o uso e organização de namespaces.
+    "redhat.vscode-yaml", // Para editar arquivos YAML, útil para docker-compose.yml e outras configurações.
+    "editorconfig.editorconfig", // EditorConfig para ajudar a manter estilos de codificação consistentes para vários desenvolvedores.
+    "eamodio.gitlens", // GitLens para superpoderes Git, ajudando a visualizar mudanças no código diretamente no editor.
+    "github.vscode-pull-request-github", // Integração com o GitHub para gerenciar pull requests e issues diretamente do VS Code.
+    "esbenp.prettier-vscode" // Prettier para formatação automática de arquivos JSON, CSS e mais.
+  ]
+}
