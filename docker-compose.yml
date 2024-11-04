@@ -10,6 +10,71 @@ services:
       XDEBUG_MODE: coverage
     volumes:
       - .:/app
+      - ./db:/db
     working_dir: /app
     ports:
       - "${KARIRI_PHP_PORT}:9003"
+    depends_on:
+      - mysql
+      - postgres
+      - sqlite
+
+  mysql:
+    image: mysql:${MYSQL_VERSION}
+    container_name: kariricode-mysql
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_NATIVE_PASSWORD: true
+    ports:
+      - "${MYSQL_PORT}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  postgres:
+    image: postgres:${POSTGRES_VERSION}
+    container_name: kariricode-postgres
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "${POSTGRES_PORT}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - .:/app
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  sqlite:
+    image: keinos/sqlite3:latest
+    container_name: kariricode-sqlite
+    volumes:
+      - ./db:/db
+      - .:/app
+    working_dir: /db
+    #command: ["/bin/sh", "-c", "test -f /db/kariricode.db || sqlite3 /db/kariricode.db ''"]
+    command: ["tail", "-f", "/dev/null"]
+    healthcheck:
+      test: ["CMD", "sqlite3", "/db/kariricode.db", ".databases"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+
+volumes:
+  mysql_data:
+  postgres_data:
+  sqlite_data:

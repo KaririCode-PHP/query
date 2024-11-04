@@ -1,0 +1,51 @@
+@startuml
+
+class QueryRegistry {
+    - queries: Map<string, QueryMetadata>
+    + register(class: string): void
+    + get(class: string): QueryMetadata
+    + has(class: string): bool
+}
+
+class QueryMetadata {
+    - class: string
+    - methods: Map<string, MethodMetadata>
+    + getMethod(name: string): MethodMetadata
+    + addClass(class: ReflectionClass): void
+    + addMethod(method: ReflectionMethod): void
+}
+
+class MethodMetadata {
+    - name: string
+    - attributes: array
+    - parameters: array
+    + getAttributes(): array
+    + getParameters(): array
+}
+
+class QueryEngine {
+    - registry: QueryRegistry
+    - analyzer: QueryAnalyzer
+    - compiler: QueryCompiler
+    - executor: QueryExecutor
+    + execute(): Collection
+}
+
+class QueryBuilder {
+    - engine: QueryEngine
+    - methodName: string
+    + build(): Expression
+}
+
+class MethodResolver {
+    + resolveCallingMethod(): string
+    + resolveMethodMetadata(): MethodMetadata
+}
+
+QueryRegistry --> QueryMetadata
+QueryMetadata --> MethodMetadata
+QueryEngine --> QueryRegistry
+QueryEngine --> MethodResolver
+QueryBuilder --> QueryEngine
+
+@enduml

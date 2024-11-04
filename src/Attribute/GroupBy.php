@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace KaririCode\Query\Attributes;
+namespace KaririCode\Query\Attribute;
 
 #[\Attribute(\Attribute::TARGET_METHOD)]
-class GroupBy
+final class GroupBy
 {
     public function __construct(
         public readonly array $fields

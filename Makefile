@@ -2,6 +2,10 @@
 PHP_SERVICE := kariricode-query
 DC := docker-compose
 
+# .env
+include .env
+export $(shell sed 's/=.*//' .env)
+
 # Command to execute commands inside the PHP container
 EXEC_PHP := $(DC) exec -T php
 
@@ -41,13 +45,13 @@ check-container-running:
 ## up: Start all services in the background
 up: check-environment
 	@echo "${GREEN}${INFO} Starting services...${NC}"
-	@$(DC) up -d
+	@$(DC) up -d 
 	@echo "${GREEN}${CHECK_MARK} Services are up!${NC}"
 
 ## down: Stop and remove all containers
 down: check-environment
 	@echo "${YELLOW}${INFO} Stopping and removing services...${NC}"
-	@$(DC) down
+	@$(DC) down -v
 	@echo "${GREEN}${CHECK_MARK} Services stopped and removed!${NC}"
 
 ## build: Build Docker images
@@ -68,7 +72,7 @@ re-build: check-environment
 	@echo "${GREEN}${INFO} Rebuilding services...${NC}"
 	@$(DC) build
 	@echo "${GREEN}${INFO} Restarting services...${NC}"
-	@$(DC) up -d
+	@$(DC) up -d --build
 	@echo "${GREEN}${CHECK_MARK} Services rebuilt and restarted successfully!${NC}"
 	@$(DC) logs
 
@@ -152,6 +156,39 @@ security-check: check-environment check-container-running
 ## quality: Run all quality commands
 quality: check-environment check-container-running cs-check test security-check 
 	@echo "${GREEN}${CHECK_MARK} All quality commands executed!${NC}"
+
+
+## check-health: Check the health status of all containers, ensuring MySQL, PostgreSQL, and PHP are running correctly
+check-health:
+	@echo "${INFO} Checking the health status of containers...${NC}"
+	@docker inspect -f '{{.State.Health.Status}}' kariricode-mysql | grep healthy > /dev/null && echo "${CHECK_MARK} MySQL is healthy" || echo "${WARNING} MySQL is not healthy"
+	@docker inspect -f '{{.State.Health.Status}}' kariricode-postgres | grep healthy > /dev/null && echo "${CHECK_MARK} PostgreSQL is healthy" || echo "${WARNING} PostgreSQL is not healthy"
+	@docker inspect -f '{{.State.Status}}' kariricode-query | grep running > /dev/null && echo "${CHECK_MARK} PHP container is running" || echo "${WARNING} PHP container is not running"
+	@echo "${CHECK_MARK} Health check completed!${NC}"
+
+## setup-mysql: Initialize MySQL database with init.sql
+setup-mysql: check-environment check-container-running
+	@echo "${GREEN}${INFO} Initializing MySQL database...${NC}"
+	@docker exec -i kariricode-mysql mysql -u${MYSQL_USER} -p${MYSQL_PASSWORD} ${MYSQL_DATABASE} < ./.scripts/mysql/init.sql
+	@echo "${GREEN}${CHECK_MARK} MySQL database initialized successfully!${NC}"
+
+## setup-postgres: Initialize PostgreSQL database with init.sql
+setup-postgres: check-environment check-container-running
+	@echo "${GREEN}${INFO} Initializing PostgreSQL database...${NC}"
+	@docker exec -i kariricode-postgres psql -U ${POSTGRES_USER} -c "DO $$ BEGIN CREATE DATABASE IF NOT EXISTS ${POSTGRES_DB}; EXCEPTION WHEN duplicate_database THEN NULL; END $$;" || true
+	@docker exec -i kariricode-postgres psql -U ${POSTGRES_USER} -d ${POSTGRES_DB} -f "/app/.scripts/postgres/init.sql"
+	@echo "${GREEN}${CHECK_MARK} PostgreSQL database initialized successfully!${NC}"
+
+## setup-sqlite: Initialize SQLite database with init.sql
+setup-sqlite: check-environment
+	@echo "${GREEN}${INFO} Initializing SQLite database...${NC}"
+	@mkdir -p $(shell dirname ${SQLITE_DB})
+	@sqlite3 ${SQLITE_DB} < ./.scripts/sqlite/init.sql
+	@echo "${GREEN}${CHECK_MARK} SQLite database initialized successfully!${NC}"
+
+
+## setup-db: Initialize all databases
+setup-db: setup-mysql setup-postgres setup-sqlite
 
 ## help: Show initial setup steps and available commands
 help:

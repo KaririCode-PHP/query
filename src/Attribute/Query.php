@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-namespace KaririCode\Query\Attributes;
+namespace KaririCode\Query\Attribute;
 
 #[\Attribute(\Attribute::TARGET_CLASS)]
-class Query
+final class Query
 {
     public function __construct(
         public readonly string $name
