@@ -3,6 +3,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../vendor/autoload.php';
+// kariricode/dotenv is a devkit.php tool: kcode installs it into .kcode/vendor/
+require_once __DIR__ . '/../.kcode/vendor/autoload.php';
 
 use KaririCode\Dotenv\DotenvFactory;
 

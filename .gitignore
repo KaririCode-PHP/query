@@ -55,3 +55,6 @@
 
 lista_de_arquivos.txt
 lista_de_arquivos_tests.txt
+
+# KaririCode Devkit (generated, see devkit.php)
+/.kcode/
