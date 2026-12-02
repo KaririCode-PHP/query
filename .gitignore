@@ -58,3 +58,5 @@ lista_de_arquivos_tests.txt
 
 # KaririCode Devkit (generated, see devkit.php)
 /.kcode/
+# Local connection settings for the manual scripts (see .env.example)
+/.env
