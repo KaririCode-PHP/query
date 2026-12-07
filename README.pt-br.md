@@ -1,6 +1,40 @@
-# Framework KaririCode: query Component
+# KaririCode Query
 
-Construído com ❤️ pela equipe KaririCode. Capacitando desenvolvedores para criar aplicações PHP mais seguras e robustas.
+[![CI](https://github.com/KaririCode-PHP/query/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/query/actions/workflows/ci.yml)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4)](composer.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Query builder orientado a atributos, com dialetos MySQL, PostgreSQL e SQLite, em desenvolvimento inicial.
+
+[English](README.md)
+
+## Situação
+
+Trabalho inicial: o pacote não tem release, não está no Packagist e a API ainda
+pode mudar. [`tests/application.php`](tests/application.php) esboça o uso
+pretendido.
+
+## Requisitos
+
+- PHP ^8.3
+- [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.7
+- [kariricode/exception](https://github.com/KaririCode-PHP/exception) ^1.0
+- [kariricode/logging](https://github.com/KaririCode-PHP/logging) ^1.1
+
+## Instalação
+
+O pacote não está no Packagist. Acrescente o repositório ao `composer.json` e
+depois o requeira:
+
+```json
+"repositories": [
+    {"type": "vcs", "url": "https://github.com/KaririCode-PHP/query"}
+]
+```
+
+```bash
+composer require kariricode/query:dev-main
+```
 
 ## Desenvolvimento
 
@@ -27,3 +61,19 @@ kcode quality --docker    # o mesmo gate dentro do container PHP do kcode
 ```
 
 Ajustes do projeto ficam em `devkit.php` (`kcode init --config` gera um modelo); rode `kcode init` depois de editá-lo. `kcode clean --all` remove `.kcode/`.
+
+## Segurança
+
+Relate vulnerabilidades em particular pelos
+[avisos de segurança do GitHub](https://github.com/KaririCode-PHP/query/security/advisories/new);
+não abra issue pública.
+
+## Contribuição
+
+Dúvidas e relatos de bugs vão para as
+[issues do GitHub](https://github.com/KaririCode-PHP/query/issues); pull
+requests precisam passar em os gates do CI.
+
+## Licença
+
+[MIT](LICENSE) © KaririCode Framework

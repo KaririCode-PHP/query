@@ -1,6 +1,40 @@
-# kariri-query
+# KaririCode Query
 
-A modular and configurable query builder and database management component of the KaririCode Framework for PHP.
+[![CI](https://github.com/KaririCode-PHP/query/actions/workflows/ci.yml/badge.svg)](https://github.com/KaririCode-PHP/query/actions/workflows/ci.yml)
+[![PHP](https://img.shields.io/badge/PHP-%5E8.3-777BB4)](composer.json)
+[![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Attribute-driven query builder with MySQL, PostgreSQL and SQLite dialects, in early development.
+
+[Português](README.pt-br.md)
+
+## Status
+
+Early work: the package has no release, is not on Packagist, and its API may
+still change. [`tests/application.php`](tests/application.php) sketches the
+intended use.
+
+## Requirements
+
+- PHP ^8.3
+- [kariricode/contract](https://github.com/KaririCode-PHP/contract) ^2.7
+- [kariricode/exception](https://github.com/KaririCode-PHP/exception) ^1.0
+- [kariricode/logging](https://github.com/KaririCode-PHP/logging) ^1.1
+
+## Installation
+
+The package is not on Packagist. Add the repository to `composer.json`, then
+require it:
+
+```json
+"repositories": [
+    {"type": "vcs", "url": "https://github.com/KaririCode-PHP/query"}
+]
+```
+
+```bash
+composer require kariricode/query:dev-main
+```
 
 ## Development
 
@@ -27,3 +61,19 @@ kcode quality --docker    # the same gate inside the kcode PHP container
 ```
 
 Project overrides go in `devkit.php` (`kcode init --config` writes a template); run `kcode init` after editing it. `kcode clean --all` removes `.kcode/`.
+
+## Security
+
+Report a vulnerability privately through
+[GitHub security advisories](https://github.com/KaririCode-PHP/query/security/advisories/new);
+please do not open a public issue.
+
+## Contributing
+
+Questions and bug reports go to
+[GitHub issues](https://github.com/KaririCode-PHP/query/issues); pull requests
+must pass the CI gates.
+
+## License
+
+[MIT](LICENSE) © KaririCode Framework
