@@ -10,9 +10,12 @@ Attribute-driven query builder with MySQL, PostgreSQL and SQLite dialects, in ea
 
 ## Status
 
-Early work: the package has no release, is not on Packagist, and its API may
-still change. [`tests/application.php`](tests/application.php) sketches the
-intended use.
+Archived on 2026-12-07. The package never had a release and is not on
+Packagist. [kariricode/database](https://github.com/KaririCode-PHP/database)
+covers the same ground: driver-agnostic connections, SQL platforms for MySQL,
+MariaDB, PostgreSQL and SQLite, and a query builder.
+[`tests/application.php`](tests/application.php) sketches the use this
+package intended.
 
 ## Requirements
 

@@ -10,9 +10,12 @@ Query builder orientado a atributos, com dialetos MySQL, PostgreSQL e SQLite, em
 
 ## Situação
 
-Trabalho inicial: o pacote não tem release, não está no Packagist e a API ainda
-pode mudar. [`tests/application.php`](tests/application.php) esboça o uso
-pretendido.
+Arquivado em 2026-12-07. O pacote nunca teve release e não está no Packagist.
+A [kariricode/database](https://github.com/KaririCode-PHP/database) cobre o
+mesmo terreno: conexões independentes de driver, plataformas SQL para MySQL,
+MariaDB, PostgreSQL e SQLite e um construtor de consultas.
+[`tests/application.php`](tests/application.php) esboça o uso que o pacote
+pretendia.
 
 ## Requisitos
 
