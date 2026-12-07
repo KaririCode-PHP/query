@@ -1,7 +1,7 @@
 <?php
 
 // Diretório base a ser vasculhado
-$directory = '/home/walmirsilva/growthcodeoficial/KaririCode-Framework/kariricode-query/tests';
+$directory = __DIR__;
 
 // Caminho para o arquivo de saída
 $outputFile = 'lista_de_arquivos_tests.txt';

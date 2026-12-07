@@ -49,7 +49,7 @@
     }
   },
   "support": {
-    "issues": "https://github.com/KaririCode-Framework/kariricode-query/issues",
-    "source": "https://github.com/KaririCode-Framework/kariricode-query"
+    "issues": "https://github.com/KaririCode-PHP/query/issues",
+    "source": "https://github.com/KaririCode-PHP/query"
   }
 }
